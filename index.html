@@ -38,6 +38,7 @@
         <a class="nav__link" href="#features">Возможности</a>
         <a class="nav__link" href="#start">Как начать</a>
         <a class="nav__link" href="#versions">Версии</a>
+        <a class="nav__link" href="#account" id="navAccountLink">Аккаунт</a>
         <a class="nav__link" href="#faq">FAQ</a>
         <a class="nav__link nav__link--discord" href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord ↗</a>
         <a class="btn btn--small btn--primary" href="#download">Скачать</a>
@@ -269,6 +270,57 @@
       </div>
     </section>
 
+    <section class="section container" id="account">
+      <div class="account reveal">
+        <div class="account__copy">
+          <p class="eyebrow">Аккаунт</p>
+          <h2>Один вход для всех <span class="text-accent">версий Fresh Visuals</span></h2>
+          <p>Зарегистрируйся по почте — так мы сохраним твой доступ и позже откроем платную версию без повторной регистрации. Скачивание бесплатных файлов по-прежнему не требует входа.</p>
+          <ul class="account__perks">
+            <li>Подтверждение почты и безопасный вход</li>
+            <li>Тариф и доступы в одном месте</li>
+            <li>Pro-версия появится в этом же аккаунте</li>
+          </ul>
+        </div>
+
+        <div class="account__card" id="authCard">
+          <div class="auth__tabs" role="tablist" aria-label="Вход и регистрация">
+            <button class="auth__tab is-active" type="button" role="tab" aria-selected="true" data-auth-mode="signup">Регистрация</button>
+            <button class="auth__tab" type="button" role="tab" aria-selected="false" data-auth-mode="signin">Вход</button>
+          </div>
+
+          <form class="auth__form" id="authForm" novalidate>
+            <label class="auth__field" for="authEmail">
+              <span>Почта</span>
+              <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <label class="auth__field" id="authPasswordField" for="authPassword">
+              <span>Пароль</span>
+              <input id="authPassword" name="password" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" minlength="8" required>
+            </label>
+            <p class="auth__hint" id="authHint"></p>
+            <button class="btn btn--primary btn--xl auth__submit" id="authSubmit" type="submit">
+              <span id="authSubmitLabel">Создать аккаунт</span>
+            </button>
+          </form>
+
+          <div class="auth__logged" id="authLogged" hidden>
+            <div class="auth__avatar" aria-hidden="true">✦</div>
+            <p class="auth__logged-label">Вы вошли как</p>
+            <p class="auth__logged-email" id="authLoggedEmail"></p>
+            <div class="auth__plan"><span>Тариф</span><strong id="authPlan">Free</strong></div>
+            <p class="auth__pro-note">Fresh Visuals Pro появится позже — здесь отобразится твой статус после покупки.</p>
+            <button class="btn btn--ghost auth__logout" id="authLogout" type="button">Выйти из аккаунта</button>
+          </div>
+
+          <button class="auth__reset" id="authReset" type="button">Забыли пароль?</button>
+          <button class="auth__back" id="authBack" type="button" hidden>← Вернуться ко входу</button>
+          <p class="auth__message" id="authMessage" role="status" aria-live="polite"></p>
+          <p class="auth__unconfigured" id="authUnconfigured" hidden>Регистрация откроется совсем скоро. Бесплатные файлы уже доступны ниже.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section container" id="faq">
       <div class="section__head reveal">
         <p class="eyebrow">FAQ</p>
@@ -294,6 +346,14 @@
         <details>
           <summary>Работает ли лаунчер без интернета?</summary>
           <p>Встроенные моды и конфиги работают локально. Раздел «Мастерская» загружает страницы Modrinth через интернет.</p>
+        </details>
+        <details>
+          <summary>Зачем нужна регистрация по почте?</summary>
+          <p>Чтобы позже открыть платную версию визуалов без повторной регистрации. Бесплатный лаунчер, мод и инсталлятор можно скачивать и без аккаунта.</p>
+        </details>
+        <details>
+          <summary>Как получить доступ к Pro?</summary>
+          <p>Платная версия появится позже. После покупки статус в разделе «Аккаунт» изменится на Pro — отдельно создавать новый аккаунт не потребуется.</p>
         </details>
       </div>
     </section>
@@ -335,6 +395,9 @@
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
