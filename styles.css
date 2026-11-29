@@ -1262,143 +1262,6 @@ img, svg { max-width: 100%; }
 .auth__pro-note { margin: 14px 0 16px; color: var(--dim); font-size: 11px; line-height: 1.5; }
 .auth__logout { width: 100%; justify-content: center; min-height: 46px; font-size: 13px; }
 
-/* Store (maintenance) */
-.store {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, .85fr);
-  align-items: center;
-  gap: 40px;
-  padding: 46px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(124, 77, 255, .2), transparent 45%),
-    linear-gradient(135deg, rgba(16, 7, 29, .95), rgba(8, 3, 15, .97));
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
-}
-.store h2 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -.035em; }
-.store__copy > p:not(.eyebrow) { margin: 0; max-width: 520px; color: #cab9de; }
-.store__list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.store__list li { position: relative; padding-left: 24px; color: #d8cbe8; font-size: 13px; }
-.store__list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--accent-soft);
-  font-weight: 900;
-  text-shadow: 0 0 12px rgba(179, 136, 255, .48);
-}
-.store__card {
-  padding: 30px 28px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 20px;
-  background: rgba(8, 3, 15, .72);
-  text-align: center;
-}
-.store__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: rgba(124, 77, 255, .12);
-  color: var(--accent-soft);
-  font-family: var(--font-display);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.store__status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: pulse 2.4s infinite;
-}
-.store__icon {
-  width: 58px;
-  height: 58px;
-  margin: 22px auto 14px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  background: rgba(124, 77, 255, .14);
-  color: var(--accent-soft);
-  font-size: 24px;
-}
-.store__card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
-.store__card > p:not(.eyebrow) { margin: 0 auto; max-width: 340px; color: var(--muted); font-size: 13px; line-height: 1.65; }
-.store__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-.store__actions .btn { min-height: 44px; font-size: 13px; }
-.store__card--product { border-style: solid; }
-.shop__price {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-  margin: 16px 0 18px;
-}
-.shop__price span {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 800;
-  color: #f6f0ff;
-}
-.shop__price small { color: var(--dim); font-size: 11px; }
-.shop__signed-out p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.shop__signed-out .btn { width: 100%; justify-content: center; }
-.shop__who {
-  display: grid;
-  gap: 2px;
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(124, 77, 255, .08);
-  text-align: left;
-}
-.shop__who span { color: var(--dim); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-.shop__who strong { overflow-wrap: anywhere; color: #f4edff; font-size: 13px; }
-.shop__who small { color: var(--dim); font-size: 11px; }
-.shop__who b { color: var(--accent-soft); font-weight: 700; }
-.shop__buy { width: 100%; justify-content: center; }
-.shop__message {
-  min-height: 18px;
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.shop__message.is-success { color: #9be7b2; }
-.shop__message.is-error { color: #ff9d9d; }
-.shop__history {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-.shop__history-title {
-  margin: 0 0 10px;
-  color: var(--dim);
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.shop__history ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.shop__history li {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: #ded2ec;
-  font-size: 11px;
-}
-.shop__history small { color: var(--dim); font-size: 10px; }
-
 /* Download gate */
 .auth-gate {
   padding: 30px 26px;
@@ -1775,7 +1638,6 @@ img, svg { max-width: 100%; }
   .download__action { text-align: left; }
   .download__action .btn { justify-content: center; }
   .account { grid-template-columns: 1fr; padding: 34px 28px; }
-  .store { grid-template-columns: 1fr; padding: 34px 28px; }
   .discord { grid-template-columns: auto minmax(0, 1fr); padding: 28px; }
   .discord .btn { grid-column: 1 / -1; }
 }
@@ -1961,7 +1823,6 @@ body {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   box-shadow: 0 0 10px rgba(143, 227, 255, .5);
 }
-.nav__link--store { color: var(--accent-2); }
 .nav__link--discord { color: var(--accent); }
 .nav__toggle { border-radius: 14px; }
 
@@ -2159,7 +2020,7 @@ body {
 }
 
 /* Large feature panels */
-.download, .account, .store {
+.download, .account {
   padding: 48px;
   border-radius: 30px;
   border-color: rgba(191, 168, 255, .24);
@@ -2171,12 +2032,12 @@ body {
     linear-gradient(135deg, rgba(18, 15, 33, .97), rgba(7, 6, 14, .97)) padding-box,
     linear-gradient(120deg, rgba(235, 223, 255, .75), rgba(191, 168, 255, .6), rgba(143, 227, 255, .5)) border-box;
 }
-.account, .store {
+.account {
   background:
     radial-gradient(circle at 8% 8%, rgba(124, 92, 255, .2), transparent 46%),
     linear-gradient(135deg, rgba(18, 15, 33, .96), rgba(7, 6, 14, .97));
 }
-.download::after, .account::after, .store::after {
+.download::after, .account::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2185,48 +2046,13 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-.download > *, .account > *, .store > * { z-index: 1; }
-.download h2, .account h2, .store h2 { font-size: 36px; }
+.download > *, .account > * { z-index: 1; }
+.download h2, .account h2 { font-size: 36px; }
 .meta-chip {
   border-color: rgba(191, 168, 255, .28);
   background: linear-gradient(135deg, rgba(191, 168, 255, .12), rgba(143, 227, 255, .07));
   color: #efe8ff;
 }
-
-/* Store product card */
-.store__card {
-  padding: 34px 30px;
-  border: 1px solid rgba(191, 168, 255, .3);
-  border-radius: 24px;
-  background: linear-gradient(165deg, rgba(26, 21, 46, .97), rgba(10, 8, 19, .98));
-  box-shadow: inset 0 1px rgba(255, 255, 255, .07), 0 24px 60px rgba(0, 0, 0, .38);
-}
-.store__card--product {
-  border-color: rgba(143, 227, 255, .34);
-  box-shadow: inset 0 1px rgba(255, 255, 255, .08), 0 28px 70px rgba(0, 0, 0, .42), 0 0 40px rgba(143, 227, 255, .09);
-}
-.store__status {
-  border-color: rgba(143, 227, 255, .32);
-  background: linear-gradient(90deg, rgba(191, 168, 255, .18), rgba(143, 227, 255, .12));
-  color: #eae2ff;
-}
-.store__icon {
-  border-color: rgba(143, 227, 255, .3);
-  background: linear-gradient(140deg, rgba(191, 168, 255, .22), rgba(143, 227, 255, .12));
-}
-.shop__price span {
-  color: #f6f0ff;
-  font-size: 38px;
-}
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .shop__price span {
-    background: linear-gradient(100deg, #fff, #ddccff 45%, #8fe3ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-.shop__who { background: linear-gradient(135deg, rgba(191, 168, 255, .11), rgba(143, 227, 255, .07)); }
 
 /* Auth */
 .auth__tab.is-active {
@@ -2310,7 +2136,7 @@ body {
 }
 @media (max-width: 880px) {
   .steps, .versions { grid-template-columns: 1fr; }
-  .download, .account, .store { grid-template-columns: 1fr; padding: 34px 28px; }
+  .download, .account { grid-template-columns: 1fr; padding: 34px 28px; }
   .discord { grid-template-columns: auto minmax(0, 1fr); padding: 28px; }
   .discord .btn { grid-column: 1 / -1; }
 }
@@ -2325,9 +2151,8 @@ body {
   .hero__actions .btn { width: 100%; }
   .features { grid-template-columns: 1fr; }
   .feature { min-height: 0; padding: 22px; }
-  .download, .account, .store { padding: 28px 20px; }
-  .download h2, .account h2, .store h2 { font-size: 28px; }
-  .store__card { padding: 26px 20px; }
+  .download, .account { padding: 28px 20px; }
+  .download h2, .account h2 { font-size: 28px; }
   .faq summary { padding: 18px 16px; font-size: 14px; }
   .faq details p { padding: 0 16px 20px; }
   .discord { grid-template-columns: 1fr; }
