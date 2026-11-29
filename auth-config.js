@@ -3,6 +3,6 @@
 // publishable/anon key below. The anon key is safe in browser code —
 // access is restricted by Row Level Security (see supabase/schema.sql).
 window.FV_AUTH_CONFIG = {
-  url: '',
-  anonKey: ''
+  url: 'https://nkdkyuabnmzzvkmcnvfv.supabase.co',
+  anonKey: 'sb_publishable_mnPR9wej0e6MCO5qulHtnA_nwGHXtLO'
 };
