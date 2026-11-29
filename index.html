@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="freshvisuals.pro — лаунчер Fresh Visuals для Minecraft 1.21.11 с модами, конфигами и переключением версий 2.3 / 2.0 / 1.5.">
+  <meta property="og:site_name" content="freshvisuals.pro">
+  <meta property="og:title" content="freshvisuals.pro — Fresh Visuals Launcher">
+  <meta property="og:description" content="Готовый профиль Minecraft с Fresh Visuals, Fabric и переключением версий 2.3 / 2.0 / 1.5.">
+  <meta property="og:url" content="https://freshvisuals.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://freshvisuals.github.io/">
+  <title>freshvisuals.pro — Fresh Visuals Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--left" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--right" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <nav class="nav container" aria-label="Главная навигация">
+      <a class="brand" href="#top" aria-label="Fresh Visuals — наверх">
+        <span class="brand__mark">✦</span>
+        <span class="brand__text">freshvisuals.pro <em>LAUNCHER</em></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__menu" id="navMenu">
+        <a class="nav__link" href="#features">Возможности</a>
+        <a class="nav__link" href="#start">Как начать</a>
+        <a class="nav__link" href="#versions">Версии</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+        <a class="nav__link nav__link--discord" href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a class="btn btn--small btn--primary" href="#download">Скачать</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero__copy">
+        <p class="badge reveal"><span class="badge__dot"></span> Лаунчер для Minecraft 1.21.11 + Fabric</p>
+        <h1 class="hero__title reveal">Fresh Visuals <span>в одном клике</span></h1>
+        <p class="hero__lead reveal">
+          Моды, конфиги и три версии визуала уже внутри лаунчера. Установи его —
+          и запускай готовый профиль без ручной настройки папки mods.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary btn--lg" href="#download">Скачать лаунчер</a>
+          <a class="btn btn--ghost btn--lg" href="#features">Смотреть возможности</a>
+        </div>
+        <div class="hero__stats reveal">
+          <div class="stat"><strong>1.21.11</strong><span>Minecraft</span></div>
+          <div class="stat"><strong>0.20.1</strong><span>Fabric</span></div>
+          <div class="stat"><strong>2.3 / 2.0 / 1.5</strong><span>версии визуала</span></div>
+          <div class="stat"><strong>22</strong><span>встроенных конфига</span></div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" aria-label="Превью интерфейса лаунчера">
+        <div class="mock">
+          <div class="mock__sidebar">
+            <div class="mock__logo">✦</div>
+            <div class="mock__brand"><b>FRESH</b><small>VISUALS LAUNCHER</small></div>
+            <div class="mock__nav mock__nav--active">✦&nbsp; Визуалы</div>
+            <div class="mock__nav">▤&nbsp; Возможности</div>
+            <div class="mock__nav">◈&nbsp; Мастерская</div>
+            <div class="mock__profile">
+              <small>ПРОФИЛЬ</small>
+              <span>Minecraft 1.21.11</span>
+              <span>Fabric 0.20.1</span>
+              <span>Visuals 2.3</span>
+            </div>
+          </div>
+          <div class="mock__content">
+            <div class="mock__top">
+              <span>ГЛАВНАЯ / <b>ВИЗУАЛЫ</b></span>
+              <span class="mock__discord">ДС КАНАЛ</span>
+            </div>
+            <div class="mock__cover">
+              <span class="mock__chip">ГОТОВ К ЗАПУСКУ</span>
+              <b>FRESH VISUALS</b>
+              <p>Моды, текстуры и шейдеры уже подключены</p>
+            </div>
+            <div class="mock__cards">
+              <div><small>MINECRAFT</small><b>1.21.11</b></div>
+              <div><small>ЗАГРУЗЧИК</small><b>Fabric 0.20.1</b></div>
+              <div><small>МОД</small><b>Visuals 2.3</b></div>
+            </div>
+            <div class="mock__launch">
+              <span>ВЕРСИЯ&nbsp; <b>Minecraft 1.21.11</b></span>
+              <span class="mock__play">▶ ИГРАТЬ В 1.21.11</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock__float mock__float--one">⟳&nbsp; Переключение 2.3 / 2.0 / 1.5</div>
+        <div class="mock__float mock__float--two">＋&nbsp; Свои конфиги</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>ЗАПУСК</span><i>✦</i><span>FABRIC</span><i>✦</i><span>2.3 / 2.0 / 1.5</span><i>✦</i>
+        <span>КОНФИГИ</span><i>✦</i><span>MODRINTH</span><i>✦</i><span>DISCORD</span><i>✦</i>
+        <span>ЗАПУСК</span><i>✦</i><span>FABRIC</span><i>✦</i><span>2.3 / 2.0 / 1.5</span><i>✦</i>
+        <span>КОНФИГИ</span><i>✦</i><span>MODRINTH</span><i>✦</i><span>DISCORD</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section container" id="features">
+      <div class="section__head reveal">
+        <p class="eyebrow">Возможности</p>
+        <h2 class="section__title">Всё нужное — <span>внутри лаунчера</span></h2>
+        <p class="section__lead">Собрали набор возможностей так, чтобы запуск профиля был максимально простым.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <span class="feature__icon">▶</span>
+          <h3>Запуск профиля</h3>
+          <p>Кнопка «Играть» запускает Minecraft с готовым профилем, прогрессом и статусом.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">⟳</span>
+          <h3>Версии 2.3 / 2.0 / 1.5</h3>
+          <p>Переключай визуал прямо в лаунчере — без пересборки и ручной замены JAR-файлов.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">▣</span>
+          <h3>Встроенные моды</h3>
+          <p>Fresh Visuals, Fabric API и Kotlin хранятся внутри EXE. Отдельная папка mods не нужна.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">⚙</span>
+          <h3>Конфиги из коробки</h3>
+          <p>22 файла конфигурации создаются автоматически при первом запуске и не перезаписываются.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">＋</span>
+          <h3>Свои конфиги</h3>
+          <p>Добавь файл из встроенного списка или с диска, открой его или убери из профиля.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">↺</span>
+          <h3>Восстановление</h3>
+          <p>Одной кнопкой верни моды и конфиги, если они были случайно удалены.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">◈</span>
+          <h3>Мастерская Modrinth</h3>
+          <p>Шейдеры, моды и ресурспаки открываются прямо в лаунчере во встроенном браузере.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature__icon">◎</span>
+          <h3>Discord канал</h3>
+          <p>Быстрая ссылка на сообщество всегда под рукой — в правом верхнем углу окна.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="start">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Как начать</p>
+          <h2 class="section__title">Три шага до <span>запуска</span></h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Скачай инсталлятор</h3>
+            <p>Файл содержит готовый лаунчер и всё окружение. Дополнительно ничего скачивать не нужно.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Установи лаунчер</h3>
+            <p>По умолчанию путь установки — <code>D:\FRESH VISUALS LAUNCHER</code>. Ярлыки появятся на рабочем столе и в меню «Пуск».</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Выбери версию и играй</h3>
+            <p>Кнопка «ВИЗУАЛ» переключает 2.3, 2.0 и 1.5, кнопка «Играть» запускает профиль.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="versions">
+      <div class="section__head reveal">
+        <p class="eyebrow">Версии</p>
+        <h2 class="section__title">Три варианта <span>визуала</span></h2>
+        <p class="section__lead">Переключение занимает секунду и сохраняется в профиле лаунчера.</p>
+      </div>
+      <div class="versions">
+        <article class="version version--primary reveal">
+          <span class="version__tag">НОВОЕ · ПО УМОЛЧАНИЮ</span>
+          <h3>Fresh Visuals 2.3</h3>
+          <p>Свежее обновление мода с улучшенными текстурами, шейдерами и конфигурацией.</p>
+          <ul><li>Совместим с Minecraft 1.21.11</li><li>Fabric API и Kotlin внутри</li><li>22 конфига в комплекте</li></ul>
+        </article>
+        <article class="version reveal">
+          <span class="version__tag version__tag--muted">СТАБИЛЬНАЯ</span>
+          <h3>Fresh Visuals 2.0</h3>
+          <p>Проверенная версия с привычным набором эффектов и настроек.</p>
+          <ul><li>Переключается кнопкой в лаунчере</li><li>Моды меняются автоматически</li><li>Настройки сохраняются</li></ul>
+        </article>
+        <article class="version reveal">
+          <span class="version__tag version__tag--muted">КЛАССИКА</span>
+          <h3>Fresh Visuals 1.5</h3>
+          <p>Предыдущая версия для тех, кто предпочитает оригинальный вид мода.</p>
+          <ul><li>Переключается кнопкой в лаунчере</li><li>Моды меняются автоматически</li><li>Настройки сохраняются</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="download">
+      <div class="download reveal">
+        <div class="download__copy">
+          <p class="eyebrow">Скачивание</p>
+          <h2>Готов запускать?</h2>
+          <p>Инсталлятор уже содержит лаунчер, моды и конфиги. Установка занимает пару минут.</p>
+          <div class="download__meta">
+            <span>Windows</span><span>Installer</span><span>≈ 1 ГБ</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="D:\FRESH VISUALS LAUNCHER">
+            <span>Скопировать путь установки</span>
+          </button>
+        </div>
+        <div class="download__action">
+          <a class="btn btn--primary btn--xl" href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LAUNCHER.Installer.exe" target="_blank" rel="noopener noreferrer">
+            <span>Скачать лаунчер</span><span aria-hidden="true">↓</span>
+          </a>
+          <p>Или напиши в <a href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord</a>, если нужна помощь.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <div class="section__head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section__title">Частые <span>вопросы</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Нужно ли отдельно устанавливать Minecraft и Fabric?</summary>
+          <p>Лаунчер готовит профиль, папку mods и конфиги. Для входа в игру используется ваша учётная запись Minecraft; остальное уже включено в установку.</p>
+        </details>
+        <details>
+          <summary>Как переключить Fresh Visuals 2.3, 2.0 и 1.5?</summary>
+          <p>На вкладке «Визуалы» нажми кнопку «⟳ ВИЗУАЛ». Она перебирает версии по кругу: 2.3 → 2.0 → 1.5. Выбор сохранится в файле профиля, а комплект модов обновится автоматически.</p>
+        </details>
+        <details>
+          <summary>Где находятся конфиги?</summary>
+          <p>В папке визуалов есть раздел конфигов и кнопка «ПАПКА КОНФИГОВ». Свои файлы можно добавить через кнопку «ДОБАВИТЬ КОНФИГ».</p>
+        </details>
+        <details>
+          <summary>Я удалил моды или конфиги. Что делать?</summary>
+          <p>Нажми «⟳ ВОССТАНОВИТЬ ФАЙЛЫ» — лаунчер вернёт встроенные моды и недостающие конфиги. Свои добавленные файлы при этом сохранятся.</p>
+        </details>
+        <details>
+          <summary>Работает ли лаунчер без интернета?</summary>
+          <p>Встроенные моды и конфиги работают локально. Раздел «Мастерская» загружает страницы Modrinth через интернет.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="discord-section container">
+      <div class="discord reveal">
+        <div class="discord__icon" aria-hidden="true">◎</div>
+        <div>
+          <h2>Присоединяйся к каналу</h2>
+          <p>Новости, помощь по запуску и обсуждение визуалов.</p>
+        </div>
+        <a class="btn btn--light btn--lg" href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Открыть Discord ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark">✦</span>
+        <span class="brand__text">freshvisuals.pro <em>LAUNCHER</em></span>
+      </a>
+      <p>© <span id="year"></span> freshvisuals.pro. Fresh Visuals Launcher для Minecraft 1.21.11.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
