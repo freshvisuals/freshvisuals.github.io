@@ -205,6 +205,21 @@ img, svg { max-width: 100%; }
 .nav__link:hover { color: var(--accent-soft); }
 .nav__link:hover::after { right: 0; }
 .nav__link--discord { color: var(--accent); }
+.nav__soon {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: rgba(124, 77, 255, .12);
+  color: var(--accent-soft);
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
 
 .nav__toggle {
   display: none;
@@ -1247,6 +1262,79 @@ img, svg { max-width: 100%; }
 .auth__pro-note { margin: 14px 0 16px; color: var(--dim); font-size: 11px; line-height: 1.5; }
 .auth__logout { width: 100%; justify-content: center; min-height: 46px; font-size: 13px; }
 
+/* Store (maintenance) */
+.store {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .85fr);
+  align-items: center;
+  gap: 40px;
+  padding: 46px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(124, 77, 255, .2), transparent 45%),
+    linear-gradient(135deg, rgba(16, 7, 29, .95), rgba(8, 3, 15, .97));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
+}
+.store h2 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -.035em; }
+.store__copy > p:not(.eyebrow) { margin: 0; max-width: 520px; color: #cab9de; }
+.store__list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.store__list li { position: relative; padding-left: 24px; color: #d8cbe8; font-size: 13px; }
+.store__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-soft);
+  font-weight: 900;
+  text-shadow: 0 0 12px rgba(179, 136, 255, .48);
+}
+.store__card {
+  padding: 30px 28px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 20px;
+  background: rgba(8, 3, 15, .72);
+  text-align: center;
+}
+.store__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(124, 77, 255, .12);
+  color: var(--accent-soft);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.store__status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 2.4s infinite;
+}
+.store__icon {
+  width: 58px;
+  height: 58px;
+  margin: 22px auto 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: rgba(124, 77, 255, .14);
+  color: var(--accent-soft);
+  font-size: 24px;
+}
+.store__card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+.store__card > p:not(.eyebrow) { margin: 0 auto; max-width: 340px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.store__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.store__actions .btn { min-height: 44px; font-size: 13px; }
+
 /* Download gate */
 .auth-gate {
   padding: 30px 26px;
@@ -1623,6 +1711,7 @@ img, svg { max-width: 100%; }
   .download__action { text-align: left; }
   .download__action .btn { justify-content: center; }
   .account { grid-template-columns: 1fr; padding: 34px 28px; }
+  .store { grid-template-columns: 1fr; padding: 34px 28px; }
   .discord { grid-template-columns: auto minmax(0, 1fr); padding: 28px; }
   .discord .btn { grid-column: 1 / -1; }
 }
