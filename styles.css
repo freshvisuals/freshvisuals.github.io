@@ -2012,6 +2012,9 @@ body {
 }
 .hero__title-gradient {
   background: linear-gradient(100deg, #fff 0%, #ddccff 30%, #ae91ff 62%, #8fe3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   filter: drop-shadow(0 0 34px rgba(174, 145, 255, .25));
 }
 .hero__lead { color: #d2cae3; font-size: 17px; }
