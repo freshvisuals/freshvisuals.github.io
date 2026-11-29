@@ -82,6 +82,7 @@ as $$
 begin
   -- Обновления из SQL Editor / server-side role (auth.uid() is null) доверенные.
   if auth.uid() is not null and not public.is_owner() then
+    new.email := old.email;
     new.status := old.status;
     new.plan := old.plan;
   end if;
