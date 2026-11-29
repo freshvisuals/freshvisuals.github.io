@@ -29,7 +29,7 @@ function env(name: string): string {
 function yooAuth(): string | null {
   const shopId = env('YOOKASSA_SHOP_ID');
   const secret = env('YOOKASSA_SECRET_KEY');
-  if (!shopId || !secret || /^(your|paste|xxx|test_)/i.test(shopId + secret)) return null;
+  if (!shopId || !secret || /^(your|paste|xxx)/i.test(shopId + secret)) return null;
   return 'Basic ' + btoa(shopId + ':' + secret);
 }
 
