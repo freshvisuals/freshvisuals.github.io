@@ -103,5 +103,24 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
   });
 });
 
+const stickyLoader = document.getElementById('stickyLoader');
+const stickyLoaderClose = document.getElementById('stickyLoaderClose');
+if (stickyLoader) {
+  let stickyHidden = false;
+  try { stickyHidden = localStorage.getItem('fvStickyLoaderHidden') === '1'; } catch (_) {}
+  if (stickyHidden) {
+    stickyLoader.classList.add('is-hidden');
+  } else {
+    window.setTimeout(() => stickyLoader.classList.add('is-visible'), 900);
+  }
+  if (stickyLoaderClose) {
+    stickyLoaderClose.addEventListener('click', () => {
+      stickyLoader.classList.remove('is-visible');
+      stickyLoader.classList.add('is-hidden');
+      try { localStorage.setItem('fvStickyLoaderHidden', '1'); } catch (_) {}
+    });
+  }
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());
