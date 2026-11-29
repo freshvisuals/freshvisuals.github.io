@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Профиль Fresh Visuals — ник, место игры и статус подписки.">
+  <meta name="theme-color" content="#08040f">
+  <meta property="og:site_name" content="Fresh Visuals Launcher">
+  <meta property="og:title" content="Профиль — Fresh Visuals">
+  <meta property="og:url" content="https://freshvisuals.github.io/profile.html">
+  <link rel="icon" type="image/png" href="assets/logo-light.png">
+  <link rel="canonical" href="https://freshvisuals.github.io/profile.html">
+  <title>Профиль — Fresh Visuals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--left" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--right" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="header" id="top">
+    <nav class="nav container" aria-label="Главная навигация">
+      <a class="brand" href="index.html" aria-label="Fresh Visuals — на главную">
+        <img class="brand__mark" src="assets/logo-light.png" alt="Fresh Visuals" width="554" height="554">
+        <span class="brand__text">freshvisuals.pro <em>LAUNCHER</em></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav__menu" id="navMenu">
+        <a class="nav__link" href="index.html#features">Возможности</a>
+        <a class="nav__link" href="index.html#start">Как начать</a>
+        <a class="nav__link" href="index.html#versions">Версии</a>
+        <a class="nav__link nav__link--store" href="index.html#store">Магазин <span class="nav__soon">скоро</span></a>
+        <a class="nav__link is-active" href="profile.html" aria-current="page">Профиль</a>
+        <a class="nav__link" href="index.html#faq">FAQ</a>
+        <a class="nav__link nav__link--discord" href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a class="btn btn--small btn--primary" href="index.html#download">Скачать</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main container">
+    <section class="section reveal" id="profile">
+      <div class="section__head">
+        <p class="eyebrow">Профиль</p>
+        <h2 class="section__title">Твой <span>Fresh Visuals</span></h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="account__card profile-card" id="profileCard">
+          <div id="profileSignedOut" hidden>
+            <p class="auth__logged-label">Нет активного входа</p>
+            <p class="profile-muted">Войди по почте, чтобы увидеть ник, место игры и статус подписки.</p>
+            <a class="btn btn--primary btn--xl profile-wide" href="index.html#account">Войти или зарегистрироваться</a>
+          </div>
+
+          <div id="profileSignedIn" hidden>
+            <div class="auth__avatar" aria-hidden="true">✦</div>
+            <p class="auth__logged-label">Вы вошли как</p>
+            <p class="auth__logged-email" id="profileEmail"></p>
+
+            <div class="profile-fields">
+              <label class="auth__field" for="profileNickname">
+                <span>Ник</span>
+                <input id="profileNickname" type="text" maxlength="40" placeholder="Как к тебе обращаться" autocomplete="nickname">
+              </label>
+              <label class="auth__field" for="profilePlayWhere">
+                <span>Где он играет</span>
+                <input id="profilePlayWhere" type="text" maxlength="80" placeholder="Сервер, платформа или семья" autocomplete="off">
+              </label>
+            </div>
+
+            <div class="profile-status-row">
+              <div class="auth__plan"><span>Статус подписки</span><strong id="profilePlan">Free</strong></div>
+              <div class="auth__plan"><span>Статус</span><strong id="profileStatus">free</strong></div>
+            </div>
+
+            <p class="auth__message" id="profileMessage" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary btn--xl profile-wide" id="profileSave" type="button">Сохранить профиль</button>
+            <button class="btn btn--ghost auth__logout" id="profileLogout" type="button">Выйти из аккаунта</button>
+          </div>
+
+          <p class="auth__unconfigured" id="profileUnconfigured" hidden>Профиль появится совсем скоро.</p>
+        </div>
+
+        <aside class="account__card profile-aside">
+          <p class="eyebrow">О статусах</p>
+          <ul class="profile-legend">
+            <li><strong>Овнер</strong> — создатель проекта, доступна админ-панель</li>
+            <li><strong>тестер</strong> — помогает проверять сборки</li>
+            <li><strong>кодер</strong> — пишет код и моды</li>
+            <li><strong>free</strong> — бесплатный доступ</li>
+            <li><strong>Подписка</strong> — активная подписка Fresh Visuals Pro</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="admin-panel" id="adminPanel" hidden>
+        <div class="section__head">
+          <p class="eyebrow">Только для Owner</p>
+          <h2 class="section__title">Админ- <span>панель</span></h2>
+        </div>
+        <div class="account__card admin-card">
+          <div class="admin-toolbar">
+            <p class="profile-muted">Список всех аккаунтов. Статус и тариф меняет только Owner.</p>
+            <button class="btn btn--ghost btn--small" id="adminRefresh" type="button">Обновить список</button>
+          </div>
+          <div class="admin-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Почта</th><th>Ник</th><th>Где играет</th><th>Статус</th><th>Тариф</th><th></th></tr>
+              </thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
+          <p class="auth__message" id="adminMessage" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="brand" href="index.html" aria-label="Fresh Visuals — на главную">
+        <img class="brand__mark" src="assets/logo-light.png" alt="Fresh Visuals" width="554" height="554">
+        <span class="brand__text">freshvisuals.pro <em>LAUNCHER</em></span>
+      </a>
+      <p>© <span id="year"></span> freshvisuals.pro. Fresh Visuals Launcher для Minecraft 1.21.11.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="auth-config.js"></script>
+  <script src="profile.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

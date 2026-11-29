@@ -59,7 +59,7 @@
   });
 
   const labels = {
-    signup: { button: 'Создать аккаунт', hint: 'Пароль от 8 символов. На почту придёт ссылка для подтверждения.' },
+    signup: { button: 'Создать аккаунт', hint: 'Пароль от 8 символов. Вход откроется сразу после регистрации.' },
     signin: { button: 'Войти', hint: 'Введи почту и пароль, с которыми регистрировался.' },
     reset: { button: 'Отправить ссылку', hint: 'Пришлём ссылку для сброса пароля на твою почту.' }
   };
@@ -126,7 +126,10 @@
     const signedIn = Boolean(user);
     if (el.form) el.form.hidden = signedIn;
     if (el.logged) el.logged.hidden = !signedIn;
-    if (el.navLink) el.navLink.textContent = signedIn ? 'Профиль' : 'Аккаунт';
+    if (el.navLink) {
+      el.navLink.textContent = signedIn ? 'Профиль' : 'Аккаунт';
+      el.navLink.setAttribute('href', signedIn ? 'profile.html' : '#account');
+    }
     if (el.gate) el.gate.hidden = signedIn;
     if (el.unlocked) el.unlocked.hidden = !signedIn;
     if (el.sticky) {

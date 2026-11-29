@@ -1,60 +1,60 @@
-# Настройка регистрации Fresh Visuals
+# Настройка регистрации и профилей Fresh Visuals
 
 Сайт статический (GitHub Pages), поэтому аккаунты работают через Supabase Auth.
-Ссылки на скачивание показываются только после входа в аккаунт; будущая Pro-версия
-будет использовать тот же вход и поле `profiles.plan`.
+Ссылки на скачивание показываются только после входа; тот же вход работает в EXE-лаунчере.
 
 ## 1. Проект Supabase
 
 1. Создай проект на https://supabase.com (бесплатный тариф подойдёт).
-2. В **Project Settings → API** скопируй:
-   - **Project URL** (например `https://abcdefgh.supabase.co`)
-   - **anon / publishable key** (`sb_publishable_...` или `eyJ...`)
-3. Вставь их в `auth-config.js`:
-
-```js
-window.FV_AUTH_CONFIG = {
-  url: 'https://ВАШ_ПРОЕКТ.supabase.co',
-  anonKey: 'ВАШ_КЛЮЧ'
-};
-```
-
-Anon-ключ можно хранить в браузере — доступ к данным ограничен RLS (см. `supabase/schema.sql`).
+2. В **Project Settings → API** скопируй **Project URL** и **publishable/anon key**.
+3. Вставь их в `auth-config.js` (ключ можно хранить в браузере, доступ ограничен RLS).
 
 ## 2. База данных
 
 В **SQL Editor** выполни содержимое `supabase/schema.sql`. Он создаст таблицу
-`profiles`, политику RLS и триггер автоматического создания профиля.
+`profiles` с полями `nickname`, `play_where`, `status`, `plan`, политики RLS,
+защиту от самостоятельной выдачи себе прав и триггер создания профиля.
 
-## 3. URL и письма
+### Статусы
 
-В **Authentication → URL Configuration**:
+| Значение в БД | В интерфейсе |
+|---|---|
+| `owner` | Овнер |
+| `tester` | тестер |
+| `coder` | кодер |
+| `free` | free |
+| `subscription` | Подписка |
 
-- **Site URL**: `https://freshvisuals.github.io`
-- **Redirect URLs**: `https://freshvisuals.github.io/**`
+Обычный пользователь может менять только `nickname` и `play_where`.
+`status` и `plan` меняет либо Owner через админ-панель, либо SQL Editor.
 
-В **Authentication → Providers → Email** оставь Email включённым.
-Подтверждение почты (`Confirm email`) включено по умолчанию — после регистрации
-пользователь получит письмо со ссылкой.
+## 3. URL и вход
 
-Для красивого письма можно изменить шаблон **Confirm signup** в разделе
-**Authentication → Email Templates**.
+- **Authentication → URL Configuration**
+  - **Site URL**: `https://freshvisuals.github.io`
+  - **Redirect URLs**: `https://freshvisuals.github.io/**`
+- **Authentication → Sign In / Providers → Email**: Enabled, `Confirm email` — **выключен**.
+  Регистрация сразу создаёт сессию, поэтому и сайт, и лаунчер пускают пользователя сразу.
 
-## 4. Платная версия
+## 4. Профиль и админ-панель
 
-Когда появится оплата, достаточно обновить строку профиля:
+- Страница **`/profile.html`** показывает ник, «Где он играет», статус подписки
+  (`Free`/`Pro`) и статус (`Овнер`, `тестер`, `кодер`, `free`, `Подписка`).
+- Если у пользователя статус `owner`, на этой странице появляется **админ-панель**
+  со списком всех аккаунтов. Owner меняет статус и тариф любой записи.
+
+Примеры для SQL Editor:
 
 ```sql
-update public.profiles set plan = 'pro' where email = 'player@example.com';
+update public.profiles set status = 'owner' where email = 'player@example.com';
+update public.profiles set plan = 'pro', status = 'subscription' where email = 'player@example.com';
 ```
-
-В разделе «Аккаунт» на сайте статус автоматически покажет **Pro** после
-обновления страницы. Отдельная регистрация для Pro не потребуется.
 
 ## Проверка
 
-1. Открой https://freshvisuals.github.io/#account
-2. Зарегистрируйся → подтверди почту → войди.
-3. После входа в блоке «Скачивание» появляются ссылки на файлы, а до входа видно приглашение зарегистрироваться.
-4. В профиле должен отображаться адрес и тариф `Free`.
-5. «Забыли пароль?» отправляет ссылку для сброса.
+1. Открой https://freshvisuals.github.io/#account и зарегистрируйся.
+2. Ссылки на скачивание появятся сразу после входа.
+3. Открой https://freshvisuals.github.io/profile.html — сохрани ник и место игры.
+4. Для аккаунта со статусом `owner` появится админ-панель.
+5. В лаунчере при первом запуске открывается полноэкранный вход,
+   после входа — сам лаунчер; в окне «Аккаунт» видны ник, место игры и статус.
