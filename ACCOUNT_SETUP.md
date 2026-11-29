@@ -50,7 +50,7 @@ update public.profiles set status = 'owner' where email = 'player@example.com';
 update public.profiles set plan = 'pro', status = 'subscription' where email = 'player@example.com';
 ```
 
-## 5. ## Проверка
+## 5. Проверка
 
 1. Открой https://freshvisuals.github.io/#account и зарегистрируйся.
 2. Ссылки на скачивание появятся сразу после входа.
