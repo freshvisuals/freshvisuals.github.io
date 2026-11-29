@@ -50,6 +50,12 @@ update public.profiles set status = 'owner' where email = 'player@example.com';
 update public.profiles set plan = 'pro', status = 'subscription' where email = 'player@example.com';
 ```
 
+## 5. Магазин
+
+Раздел **«Магазин»** (`/#store`) продаёт бета-тест за 50 ₽. Оплата идёт через ЮKassa,
+после успешного платежа аккаунт получает статус `tester`. Настройка секретов и webhook
+описана в `PAYMENT_SETUP.md`.
+
 ## Проверка
 
 1. Открой https://freshvisuals.github.io/#account и зарегистрируйся.

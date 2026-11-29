@@ -38,7 +38,7 @@
         <a class="nav__link" href="#features">Возможности</a>
         <a class="nav__link" href="#start">Как начать</a>
         <a class="nav__link" href="#versions">Версии</a>
-        <a class="nav__link nav__link--store" href="#store">Магазин <span class="nav__soon">скоро</span></a>
+        <a class="nav__link nav__link--store" href="#store">Магазин</a>
         <a class="nav__link" href="#account" id="navAccountLink">Аккаунт</a>
         <a class="nav__link" href="profile.html">Профиль</a>
         <a class="nav__link" href="#faq">FAQ</a>
@@ -239,22 +239,46 @@
         <div class="store reveal">
           <div class="store__copy">
             <p class="eyebrow">Магазин</p>
-            <h2>Витрина Fresh Visuals <span class="text-accent">скоро откроется</span></h2>
-            <p>Здесь появятся платные визуалы, темы и наборы конфигов. Покупать их можно будет с того же аккаунта, который уже используется для входа на сайт и в лаунчер.</p>
+            <h2>Бета-тест Fresh Visuals <span class="text-accent">уже доступен</span></h2>
+            <p>Купи доступ за 50 ₽ — после оплаты аккаунт получит статус «тестер». Тот же вход работает на сайте и в лаунчере, отдельно обновлять EXE не нужно.</p>
             <ul class="store__list">
-              <li>Платные версии визуала и эксклюзивные конфиги</li>
-              <li>Оплата, тарифы и доступы в одном аккаунте</li>
-              <li>Бесплатные файлы останутся бесплатными</li>
+              <li>Статус «тестер» появляется автоматически после оплаты</li>
+              <li>Оплата картой через ЮKassa, деньги приходят на счёт продавца</li>
+              <li>Бесплатные файлы и скачивания остаются бесплатными</li>
             </ul>
-          </div>
-          <div class="store__card">
-            <span class="store__status"><i aria-hidden="true"></i> Технические работы</span>
-            <div class="store__icon" aria-hidden="true">✦</div>
-            <h3>Магазин пока не работает</h3>
-            <p>Раздел ещё собираем — загляни позже. Витрина появится на сайте, и обновлять лаунчер для этого не понадобится.</p>
             <div class="store__actions">
               <a class="btn btn--ghost" href="#account">Мой аккаунт</a>
-              <a class="btn btn--primary" href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Узнать в Discord ↗</a>
+              <a class="btn btn--ghost" href="profile.html">Открыть профиль</a>
+            </div>
+          </div>
+
+          <div class="store__card store__card--product">
+            <span class="store__status"><i aria-hidden="true"></i> Бета-тест</span>
+            <div class="store__icon" aria-hidden="true">✦</div>
+            <h3>Доступ к бета-тесту</h3>
+            <p>Ранний доступ к тестовым сборкам и возможность влиять на обновления визуала. Статус «тестер» выдаётся на твой аккаунт сразу после оплаты.</p>
+            <div class="shop__price"><span>50 ₽</span><small>разовая покупка</small></div>
+
+            <div class="shop__signed-out" id="shopSignedOut">
+              <p>Войди в аккаунт, чтобы купить бета-тест.</p>
+              <a class="btn btn--primary" href="#account">Войти или зарегистрироваться</a>
+            </div>
+
+            <div class="shop__signed-in" id="shopSignedIn" hidden>
+              <div class="shop__who">
+                <span>Аккаунт</span>
+                <strong id="shopEmail">—</strong>
+                <small>Сейчас: <b id="shopStatus">—</b></small>
+              </div>
+              <button class="btn btn--primary btn--xl shop__buy" id="shopBuy" type="button">
+                <span data-shop-buy-label>Купить за 50 ₽</span>
+              </button>
+              <p class="shop__message" id="shopMessage" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="shop__history" id="shopHistory" hidden>
+              <p class="shop__history-title">Последние покупки</p>
+              <ul id="shopHistoryRows"></ul>
             </div>
           </div>
         </div>
@@ -390,12 +414,12 @@
           <p>Ссылки на скачивание появляются после входа в аккаунт. Это бесплатно и нужно, чтобы позже открыть платную версию визуалов без повторной регистрации.</p>
         </details>
         <details>
-          <summary>Как получить доступ к Pro?</summary>
-          <p>Платная версия появится позже. После покупки статус в разделе «Аккаунт» изменится на Pro — отдельно создавать новый аккаунт не потребуется.</p>
+          <summary>Как купить бета-тест?</summary>
+          <p>Войди в аккаунт, открой раздел «Магазин» и нажми «Купить за 50 ₽». Оплата проходит через ЮKassa; после успешного платежа статус «тестер» появится в профиле автоматически. Если статус не обновился сразу, обнови страницу «Профиль» через несколько секунд.</p>
         </details>
         <details>
-          <summary>Когда откроется магазин?</summary>
-          <p>Раздел «Магазин» сейчас на технических работах. Как только витрина будет готова, товары появятся там без обновления лаунчера.</p>
+          <summary>Куда приходят деньги за покупку?</summary>
+          <p>Оплата зачисляется на аккаунт ЮKassa продавца. Вывод на банковскую карту настраивается в личном кабинете ЮKassa в разделе выплат — сайт не хранит данные карты получателя.</p>
         </details>
       </div>
     </section>
@@ -440,6 +464,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="auth-config.js"></script>
   <script src="auth.js"></script>
+  <script src="shop.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

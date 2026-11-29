@@ -32,6 +32,25 @@ comment on column public.profiles.play_where is 'Где играет: серве
 comment on column public.profiles.status is 'owner, tester, coder, free или subscription';
 comment on column public.profiles.plan is 'free or pro; меняется администратором';
 
+-- Покупки магазина. Секретная часть оплаты пишет сюда через service_role.
+create table if not exists public.purchases (
+  payment_id text primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  product text not null check (product in ('beta_test')),
+  amount numeric(10, 2) not null,
+  currency text not null default 'RUB',
+  status text not null,
+  created_at timestamptz not null default now()
+);
+
+comment on table public.purchases is 'ЮKassa payments and fulfilled store purchases';
+alter table public.purchases enable row level security;
+
+drop policy if exists "Users can read own purchases" on public.purchases;
+create policy "Users can read own purchases"
+  on public.purchases for select to authenticated
+  using (auth.uid() = user_id);
+
 alter table public.profiles enable row level security;
 
 -- Проверка роли без рекурсии RLS (security definer).
