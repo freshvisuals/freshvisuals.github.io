@@ -129,7 +129,10 @@
     if (el.navLink) el.navLink.textContent = signedIn ? 'Профиль' : 'Аккаунт';
     if (el.gate) el.gate.hidden = signedIn;
     if (el.unlocked) el.unlocked.hidden = !signedIn;
-    if (el.sticky) el.sticky.hidden = !signedIn;
+    if (el.sticky) {
+      el.sticky.hidden = !signedIn;
+      if (signedIn) el.sticky.classList.remove('is-hidden');
+    }
     if (signedIn) {
       if (el.loggedEmail) el.loggedEmail.textContent = user.email || '—';
       loadPlan(user.id);
