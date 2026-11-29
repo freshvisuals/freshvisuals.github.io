@@ -43,7 +43,7 @@ create table if not exists public.purchases (
   created_at timestamptz not null default now()
 );
 
-comment on table public.purchases is 'ЮKassa payments and fulfilled store purchases';
+comment on table public.purchases is 'LAVA invoices and fulfilled store purchases';
 alter table public.purchases enable row level security;
 
 drop policy if exists "Users can read own purchases" on public.purchases;

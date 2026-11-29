@@ -141,7 +141,7 @@
       if (result.error) throw result.error;
       const url = result.data && (result.data.confirmationUrl || result.data.confirmation_url);
       if (!url) throw new Error('Сервер оплаты не вернул ссылку.');
-      message('Переправляем на страницу оплаты ЮKassa…', 'success');
+      message('Переправляем на страницу оплаты LAVA…', 'success');
       window.location.assign(url);
     } catch (error) {
       message(await errorText(error), 'error');

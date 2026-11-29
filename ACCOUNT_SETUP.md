@@ -52,7 +52,7 @@ update public.profiles set plan = 'pro', status = 'subscription' where email = '
 
 ## 5. Магазин
 
-Раздел **«Магазин»** (`/#store`) продаёт бета-тест за 50 ₽. Оплата идёт через ЮKassa,
+Раздел **«Магазин»** (`/#store`) продаёт бета-тест за 50 ₽. Оплата идёт через LAVA,
 после успешного платежа аккаунт получает статус `tester`. Настройка секретов и webhook
 описана в `PAYMENT_SETUP.md`.
 

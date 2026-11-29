@@ -1,10 +1,12 @@
-// Fresh Visuals — проверка платежа ЮKassa после возврата на сайт.
+// Fresh Visuals — проверка счёта LAVA после возврата на сайт.
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
+
+const LAVA_API = 'https://api.lava.ru/business';
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -17,11 +19,26 @@ function env(name: string): string {
   return (Deno.env.get(name) || '').trim();
 }
 
-function yooAuth(): string | null {
-  const shopId = env('YOOKASSA_SHOP_ID');
-  const secret = env('YOOKASSA_SECRET_KEY');
+function lavaCredentials(): { shopId: string; secret: string } | null {
+  const shopId = env('LAVA_SHOP_ID');
+  const secret = env('LAVA_SECRET_KEY');
   if (!shopId || !secret || /^(your|paste|xxx)/i.test(shopId + secret)) return null;
-  return 'Basic ' + btoa(shopId + ':' + secret);
+  return { shopId, secret };
+}
+
+async function hmacHex(body: string, secret: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(body));
+  return Array.from(new Uint8Array(signature))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
 }
 
 function dbHeaders(): Record<string, string> {
@@ -43,34 +60,60 @@ async function currentUser(req: Request): Promise<any | null> {
   return await res.json();
 }
 
-async function grantTester(payment: any): Promise<boolean> {
-  const userId = payment.metadata && payment.metadata.user_id;
-  if (!userId) return false;
+async function lavaStatus(
+  creds: { shopId: string; secret: string },
+  orderId: string
+): Promise<any | null> {
+  // Передаём только один идентификатор — orderId, который вернул create-payment.
+  const payload = { shopId: creds.shopId, orderId };
+  const raw = JSON.stringify(payload);
+  const signature = await hmacHex(raw, creds.secret);
+  const res = await fetch(LAVA_API + '/invoice/status', {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Signature: signature
+    },
+    body: raw
+  });
+  const text = await res.text();
+  let parsed: any = null;
+  try { parsed = JSON.parse(text); } catch (_) {}
+  if (!res.ok || !parsed || !parsed.data) return null;
+  return parsed.data;
+}
 
-  const existingRes = await fetch(
-    env('SUPABASE_URL') + '/rest/v1/purchases?payment_id=eq.' + encodeURIComponent(payment.id) + '&select=payment_id',
+async function purchaseByOrder(orderId: string): Promise<any | null> {
+  const res = await fetch(
+    env('SUPABASE_URL') + '/rest/v1/purchases?payment_id=eq.' + encodeURIComponent(orderId) +
+      '&select=payment_id,user_id,product,amount,status',
     { headers: dbHeaders() }
   );
-  const existing = await existingRes.json().catch(() => []);
-  const wasNew = Array.isArray(existing) && existing.length === 0;
+  if (!res.ok) return null;
+  const rows = await res.json().catch(() => []);
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
 
-  if (wasNew) {
-    await fetch(env('SUPABASE_URL') + '/rest/v1/purchases', {
-      method: 'POST',
-      headers: { ...dbHeaders(), Prefer: 'resolution=ignore-duplicates,return=minimal' },
-      body: JSON.stringify({
-        payment_id: payment.id,
-        user_id: userId,
-        product: payment.metadata.product,
-        amount: Number(payment.amount && payment.amount.value),
-        currency: payment.amount && payment.amount.currency,
-        status: payment.status
-      })
-    });
-  }
+async function fulfill(orderId: string, invoice: any, purchase: any): Promise<boolean> {
+  if (!invoice || invoice.status !== 'success') return false;
+  if (invoice.shop_id && invoice.shop_id !== env('LAVA_SHOP_ID')) return false;
+  if (!(Number(invoice.amount) >= 50)) return false;
+  if (purchase.product !== 'beta_test') return false;
 
   await fetch(
-    env('SUPABASE_URL') + '/rest/v1/profiles?id=eq.' + encodeURIComponent(userId) + '&status=eq.free',
+    env('SUPABASE_URL') + '/rest/v1/purchases?payment_id=eq.' + encodeURIComponent(orderId),
+    {
+      method: 'PATCH',
+      headers: { ...dbHeaders(), Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'success' })
+    }
+  );
+
+  // Не понижаем уже существующие особые статусы: owner, coder, subscription.
+  await fetch(
+    env('SUPABASE_URL') + '/rest/v1/profiles?id=eq.' + encodeURIComponent(purchase.user_id) +
+      '&status=eq.free',
     {
       method: 'PATCH',
       headers: { ...dbHeaders(), Prefer: 'return=minimal' },
@@ -78,16 +121,7 @@ async function grantTester(payment: any): Promise<boolean> {
     }
   );
 
-  await fetch(
-    env('SUPABASE_URL') + '/rest/v1/purchases?payment_id=eq.' + encodeURIComponent(payment.id),
-    {
-      method: 'PATCH',
-      headers: { ...dbHeaders(), Prefer: 'return=minimal' },
-      body: JSON.stringify({ status: payment.status })
-    }
-  );
-
-  return wasNew;
+  return true;
 }
 
 Deno.serve(async (req) => {
@@ -98,33 +132,29 @@ Deno.serve(async (req) => {
     const user = await currentUser(req);
     if (!user || !user.id) return json({ message: 'Нужно войти в аккаунт.' }, 401);
 
-    const auth = yooAuth();
-    if (!auth) return json({ message: 'Оплата ещё не настроена.' }, 503);
+    const creds = lavaCredentials();
+    if (!creds) return json({ message: 'Оплата ещё не настроена.' }, 503);
 
     const body = await req.json().catch(() => ({}));
-    const paymentId = String((body && body.paymentId) || '').trim();
-    if (!paymentId) return json({ message: 'Не указан номер платежа.' }, 400);
+    const orderId = String((body && body.paymentId) || '').trim();
+    if (!orderId) return json({ message: 'Не указан номер счёта.' }, 400);
 
-    const res = await fetch('https://api.yookassa.ru/v3/payments/' + encodeURIComponent(paymentId), {
-      headers: { Authorization: auth }
-    });
-    if (!res.ok) return json({ message: 'Платёж не найден.' }, 404);
-    const payment = await res.json();
-
-    const meta = payment.metadata || {};
-    if (meta.user_id !== user.id || meta.product !== 'beta_test') {
-      return json({ message: 'Платёж не относится к этому аккаунту.' }, 404);
+    const purchase = await purchaseByOrder(orderId);
+    if (!purchase || purchase.user_id !== user.id) {
+      return json({ message: 'Счёт не относится к этому аккаунту.' }, 404);
     }
 
-    const paid = payment.status === 'succeeded' && payment.paid === true;
-    let granted = false;
-    if (paid) granted = await grantTester(payment);
+    const invoice = await lavaStatus(creds, orderId);
+    if (!invoice) return json({ message: 'Счёт не найден.' }, 404);
+
+    const paid = invoice.status === 'success';
+    const granted = paid ? await fulfill(orderId, invoice, purchase) : false;
 
     return json({
-      paid: paid,
-      status: payment.status,
-      granted: granted,
-      product: meta.product
+      paid,
+      status: invoice.status,
+      granted,
+      product: 'beta_test'
     });
   } catch (error) {
     return json({ message: 'Не удалось проверить оплату.', details: String(error) }, 500);
