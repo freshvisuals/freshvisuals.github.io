@@ -1247,6 +1247,45 @@ img, svg { max-width: 100%; }
 .auth__pro-note { margin: 14px 0 16px; color: var(--dim); font-size: 11px; line-height: 1.5; }
 .auth__logout { width: 100%; justify-content: center; min-height: 46px; font-size: 13px; }
 
+/* Download gate */
+.auth-gate {
+  padding: 30px 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(124, 77, 255, .22), transparent 60%),
+    rgba(8, 3, 15, .82);
+  text-align: center;
+}
+.auth-gate__icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  background: rgba(124, 77, 255, .14);
+  color: var(--accent-soft);
+  font-size: 22px;
+}
+.auth-gate .auth-gate__title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.auth-gate .auth-gate__text {
+  margin: 0 auto 18px;
+  max-width: 340px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.auth-gate .btn { justify-content: center; min-height: 52px; font-size: 14px; }
+.download__unlocked { display: grid; gap: 0; }
+
 /* FAQ */
 .faq {
   border: 1px solid var(--line);

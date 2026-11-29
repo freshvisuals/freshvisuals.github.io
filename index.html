@@ -248,24 +248,32 @@
           </button>
         </div>
         <div class="download__action">
-          <a class="btn btn--primary btn--xl btn--download" href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LAUNCHER.Installer.exe" target="_blank" rel="noopener noreferrer">
-            <span>Скачать для Windows</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14"/><path d="m7 12 5 5 5-5"/><path d="M5 19h14"/></svg>
-          </a>
-          <p class="download__note">Бесплатно · Minecraft 1.21.11 · Fabric 0.20.1</p>
-          <a class="download__loader-link" href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LOADER.exe" target="_blank" rel="noopener noreferrer">
-            Или скачать лёгкий лоадер (≈ 14 МБ) <span aria-hidden="true">→</span>
-          </a>
-          <div class="download__files">
-            <p class="download__files-title">Отдельные файлы</p>
-            <a href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LAUNCHER.exe" target="_blank" rel="noopener noreferrer">
-              <span>Лаунчер · EXE</span><small>183 МБ · без установки</small>
-            </a>
-            <a href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/fresh-visuals-2.3.jar" target="_blank" rel="noopener noreferrer">
-              <span>Мод Fresh Visuals 2.3 · JAR</span><small>56 МБ · Fabric 1.21.11</small>
-            </a>
+          <div class="auth-gate" id="authGate">
+            <div class="auth-gate__icon" aria-hidden="true">✦</div>
+            <p class="auth-gate__title">Скачивание после регистрации</p>
+            <p class="auth-gate__text">Войди в аккаунт по почте — тогда появятся ссылки на лаунчер, мод и инсталлятор. Регистрация бесплатна.</p>
+            <a class="btn btn--primary btn--xl" href="#account">Зарегистрироваться или войти</a>
           </div>
-          <p>Нужна помощь? Напиши в <a href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord</a>.</p>
+          <div class="download__unlocked" id="downloadUnlocked" hidden>
+            <a class="btn btn--primary btn--xl btn--download" href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LAUNCHER.Installer.exe" target="_blank" rel="noopener noreferrer">
+              <span>Скачать для Windows</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14"/><path d="m7 12 5 5 5-5"/><path d="M5 19h14"/></svg>
+            </a>
+            <p class="download__note">Бесплатно · Minecraft 1.21.11 · Fabric 0.20.1</p>
+            <a class="download__loader-link" href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LOADER.exe" target="_blank" rel="noopener noreferrer">
+              Или скачать лёгкий лоадер (≈ 14 МБ) <span aria-hidden="true">→</span>
+            </a>
+            <div class="download__files">
+              <p class="download__files-title">Отдельные файлы</p>
+              <a href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/FRESH.VISUALS.LAUNCHER.exe" target="_blank" rel="noopener noreferrer">
+                <span>Лаунчер · EXE</span><small>183 МБ · без установки</small>
+              </a>
+              <a href="https://github.com/freshvisuals/freshvisuals.github.io/releases/download/v2.3/fresh-visuals-2.3.jar" target="_blank" rel="noopener noreferrer">
+                <span>Мод Fresh Visuals 2.3 · JAR</span><small>56 МБ · Fabric 1.21.11</small>
+              </a>
+            </div>
+            <p>Нужна помощь? Напиши в <a href="https://discord.gg/RsYnB8GyU" target="_blank" rel="noopener noreferrer">Discord</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -349,7 +357,7 @@
         </details>
         <details>
           <summary>Зачем нужна регистрация по почте?</summary>
-          <p>Чтобы позже открыть платную версию визуалов без повторной регистрации. Бесплатный лаунчер, мод и инсталлятор можно скачивать и без аккаунта.</p>
+          <p>Ссылки на скачивание появляются после входа в аккаунт. Это бесплатно и нужно, чтобы позже открыть платную версию визуалов без повторной регистрации.</p>
         </details>
         <details>
           <summary>Как получить доступ к Pro?</summary>
@@ -380,7 +388,7 @@
     </div>
   </footer>
 
-  <aside class="sticky-loader" id="stickyLoader" aria-label="Скачать лаунчер">
+  <aside class="sticky-loader" id="stickyLoader" aria-label="Скачать лаунчер" hidden>
     <div class="sticky-loader__inner">
       <span class="sticky-loader__mark" aria-hidden="true">✦</span>
       <div class="sticky-loader__copy">

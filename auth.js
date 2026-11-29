@@ -24,6 +24,9 @@
     plan: document.getElementById('authPlan'),
     logout: document.getElementById('authLogout'),
     navLink: document.getElementById('navAccountLink'),
+    gate: document.getElementById('authGate'),
+    unlocked: document.getElementById('downloadUnlocked'),
+    sticky: document.getElementById('stickyLoader'),
     tabs: Array.prototype.slice.call(document.querySelectorAll('[data-auth-mode]'))
   };
 
@@ -124,6 +127,9 @@
     if (el.form) el.form.hidden = signedIn;
     if (el.logged) el.logged.hidden = !signedIn;
     if (el.navLink) el.navLink.textContent = signedIn ? 'Профиль' : 'Аккаунт';
+    if (el.gate) el.gate.hidden = signedIn;
+    if (el.unlocked) el.unlocked.hidden = !signedIn;
+    if (el.sticky) el.sticky.hidden = !signedIn;
     if (signedIn) {
       if (el.loggedEmail) el.loggedEmail.textContent = user.email || '—';
       loadPlan(user.id);
@@ -158,15 +164,15 @@
           });
           if (result.error) throw result.error;
           if (result.data && result.data.session) {
-            showMessage('Аккаунт создан — ты уже вошёл.', 'success');
+            showMessage('Аккаунт создан — ссылки на скачивание открыты.', 'success');
           } else {
             setMode('signin');
-            showMessage('Проверь почту: отправили ссылку для подтверждения. После перехода по ней войди.', 'success');
+            showMessage('Проверь почту: отправили ссылку для подтверждения. После перехода по ней войди — тогда откроются ссылки на скачивание.', 'success');
           }
         } else if (mode === 'signin') {
           const result = await supabase.auth.signInWithPassword({ email: email, password: password });
           if (result.error) throw result.error;
-          showMessage('Вы вошли в аккаунт.', 'success');
+          showMessage('Вы вошли — ссылки на скачивание открыты.', 'success');
         } else {
           const result = await supabase.auth.resetPasswordForEmail(email, { redirectTo: redirectTo() });
           if (result.error) throw result.error;
