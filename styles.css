@@ -2338,3 +2338,26 @@ body {
   .stat strong { font-size: 12px; }
 }
 
+/* Launcher photo as the site backdrop */
+body {
+  background-color: #05040a;
+  background-image:
+    linear-gradient(180deg, rgba(4, 3, 9, .62) 0%, rgba(4, 3, 9, .78) 58%, rgba(4, 3, 9, .88) 100%),
+    radial-gradient(900px 620px at 10% -8%, rgba(124, 92, 255, .16), transparent 66%),
+    radial-gradient(760px 520px at 94% 8%, rgba(143, 227, 255, .08), transparent 64%),
+    url("assets/launcher-background.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto, auto, auto, cover;
+  background-attachment: fixed;
+}
+.bg-grid { opacity: .36; }
+.bg-glow { opacity: .16; }
+.header { background: rgba(6, 9, 18, .84); }
+.hero__title, .section__title {
+  text-shadow: 0 5px 26px rgba(0, 0, 0, .58);
+}
+@media (max-width: 760px) {
+  body { background-attachment: scroll; }
+}
+
