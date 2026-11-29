@@ -1224,6 +1224,39 @@ img, svg { max-width: 100%; }
 .features .reveal:nth-child(3n),
 .versions .reveal:nth-child(3) { transition-delay: .12s; }
 
+/* Direct downloads */
+.download__files {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.download__files .download__files-title {
+  margin: 0 0 10px;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.download__files a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(23, 11, 43, .5);
+  color: var(--text);
+  font-size: 13px;
+  transition: border-color .2s, background .2s;
+}
+.download__files a:hover { border-color: var(--line-strong); background: rgba(30, 16, 54, .85); }
+.download__files a span { color: var(--accent-soft); font-weight: 800; }
+.download__files a small { color: var(--dim); font-size: 11px; white-space: nowrap; }
+
 /* Sticky loader */
 .download__loader-link {
   display: inline-flex;
