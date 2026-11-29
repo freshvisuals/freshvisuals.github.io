@@ -1,22 +1,48 @@
 document.documentElement.classList.add('js');
 
+const revealItems = document.querySelectorAll('.reveal');
+const revealAll = () => revealItems.forEach((item) => item.classList.add('is-visible'));
+
+// Safety net: content must never stay hidden if a later script error occurs.
+window.addEventListener('error', revealAll, { once: true });
+window.setTimeout(revealAll, 8000);
+
 const toggle = document.getElementById('navToggle');
 const menu = document.getElementById('navMenu');
 const header = document.querySelector('.header');
 const toast = document.getElementById('toast');
 
+const setMenu = (open) => {
+  if (!toggle || !menu) return;
+  menu.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+};
+
 if (toggle && menu) {
   toggle.addEventListener('click', () => {
-    const opened = menu.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(opened));
+    setMenu(!menu.classList.contains('is-open'));
   });
 
   menu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menu.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setMenu(false));
   });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 920 && menu.classList.contains('is-open')) setMenu(false);
+  }, { passive: true });
 }
 
 if (header) {
@@ -25,7 +51,6 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -38,7 +63,7 @@ if ('IntersectionObserver' in window) {
 
   revealItems.forEach((item) => observer.observe(item));
 } else {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
+  revealAll();
 }
 
 document.querySelectorAll('.faq details').forEach((details) => {
